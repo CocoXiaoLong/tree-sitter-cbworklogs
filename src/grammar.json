@@ -1,0 +1,178 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
+  "name": "cbworklogs",
+  "rules": {
+    "source_file": {
+      "type": "SYMBOL",
+      "name": "_token"
+    },
+    "_token": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SYMBOL",
+            "name": "alias"
+          }
+        },
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SYMBOL",
+            "name": "sequence"
+          }
+        }
+      ]
+    },
+    "alias": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "ii_ticket"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "kw_as"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "ii_alias"
+        }
+      ]
+    },
+    "sequence": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_datetime"
+          }
+        },
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_item"
+          }
+        }
+      ]
+    },
+    "_item": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "ii_ticket"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "text"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "kw_commit"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "ii_ticket"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "text"
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "kw_commit"
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "_datetime": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "i_date"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "i_time"
+        }
+      ]
+    },
+    "_keyword": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "kw_as"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "kw_commit"
+        }
+      ]
+    },
+    "i_date": {
+      "type": "PATTERN",
+      "value": "\\d\\d\\.\\d\\d\\.\\d\\d\\d\\d"
+    },
+    "i_time": {
+      "type": "PATTERN",
+      "value": "\\d\\d:\\d\\d"
+    },
+    "ii_ticket": {
+      "type": "PATTERN",
+      "value": "[A-Z]+?-\\d+"
+    },
+    "ii_alias": {
+      "type": "PATTERN",
+      "value": "[A-Za-z]+"
+    },
+    "kw_commit": {
+      "type": "PATTERN",
+      "value": "x"
+    },
+    "kw_as": {
+      "type": "PATTERN",
+      "value": " as "
+    },
+    "text": {
+      "type": "PATTERN",
+      "value": "[a-zA-Z0-9 ]*? "
+    }
+  },
+  "extras": [
+    {
+      "type": "PATTERN",
+      "value": "\\s"
+    }
+  ],
+  "conflicts": [],
+  "precedences": [],
+  "externals": [],
+  "inline": [],
+  "supertypes": [],
+  "reserved": {}
+}

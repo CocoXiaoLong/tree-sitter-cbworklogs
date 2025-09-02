@@ -1,0 +1,104 @@
+[
+  {
+    "type": "alias",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "ii_alias",
+          "named": true
+        },
+        {
+          "type": "ii_ticket",
+          "named": true
+        },
+        {
+          "type": "kw_as",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "sequence",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "i_date",
+          "named": true
+        },
+        {
+          "type": "i_time",
+          "named": true
+        },
+        {
+          "type": "ii_ticket",
+          "named": true
+        },
+        {
+          "type": "kw_commit",
+          "named": true
+        },
+        {
+          "type": "text",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "source_file",
+    "named": true,
+    "root": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "alias",
+          "named": true
+        },
+        {
+          "type": "sequence",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "i_date",
+    "named": true
+  },
+  {
+    "type": "i_time",
+    "named": true
+  },
+  {
+    "type": "ii_alias",
+    "named": true
+  },
+  {
+    "type": "ii_ticket",
+    "named": true
+  },
+  {
+    "type": "kw_as",
+    "named": true
+  },
+  {
+    "type": "kw_commit",
+    "named": true
+  },
+  {
+    "type": "text",
+    "named": true
+  }
+]
